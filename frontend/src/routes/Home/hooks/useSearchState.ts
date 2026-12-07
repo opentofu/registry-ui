@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { components } from "@/api";
 
 export interface GroupedResults {
@@ -10,7 +11,8 @@ export interface GroupedResults {
 }
 
 export function useSearchState() {
-  const [query, setQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [selectedResult, setSelectedResult] = useState<
     components["schemas"]["SearchResultItem"] | null
