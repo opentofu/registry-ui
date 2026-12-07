@@ -6,6 +6,10 @@ on:
         description: "backendv2 CLI command (and args) to run, e.g. 'sync-providers' or 'migrate up'"
         required: true
         type: string
+      telemetry_job_name:
+        description: "Stable job name used to distinguish Datadog telemetry"
+        required: true
+        type: string
       needs_tofu:
         description: "Whether this command needs the OpenTofu nightly binary available"
         required: false
@@ -32,7 +36,8 @@ jobs:
           DD_APM_NON_LOCAL_TRAFFIC: true
           DD_OTLP_CONFIG_LOGS_ENABLED: true
           DD_OTLP_CONFIG_RECEIVER_PROTOCOLS_GRPC_ENDPOINT: "0.0.0.0:4317"
-          DD_HOSTNAME: "index-v2-github-actions"
+          DD_HOSTNAME: "index-v2-${{ inputs.telemetry_job_name }}-github-actions"
+          DD_TAGS: "backendv2_job:${{ inputs.telemetry_job_name }}"
           DD_SITE: "datadoghq.eu"
         ports:
           - 4317:4317

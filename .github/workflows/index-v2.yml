@@ -12,6 +12,7 @@ jobs:
     secrets: inherit
     with:
       command: migrate up
+      telemetry_job_name: migrate
 
   sync-providers:
     name: Sync Providers
@@ -20,6 +21,7 @@ jobs:
     secrets: inherit
     with:
       command: sync-providers
+      telemetry_job_name: sync-providers
 
   sync-modules:
     name: Sync Modules
@@ -29,6 +31,7 @@ jobs:
     with:
       command: sync-modules
       needs_tofu: true
+      telemetry_job_name: sync-modules
 
   rebuild-global-indexes:
     name: Rebuild Global Indexes
@@ -44,3 +47,4 @@ jobs:
     secrets: inherit
     with:
       command: rebuild-global-indexes
+      telemetry_job_name: rebuild-global-indexes
