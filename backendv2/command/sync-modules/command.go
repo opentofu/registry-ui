@@ -143,7 +143,7 @@ func run(ctx context.Context, cmd *cli.Command) error {
 			defer modSpan.End()
 
 			logger := slog.With("module.namespace", mod.Namespace, "module.name", mod.Name, "module.target", mod.Target)
-			logger.InfoContext(modCtx, "Module sync started")
+			logger.DebugContext(modCtx, "Module sync started")
 
 			// Sync the module version(s)
 			var scrapeErr error
@@ -162,7 +162,7 @@ func run(ctx context.Context, cmd *cli.Command) error {
 				failCount++
 			} else {
 				successCount++
-				logger.InfoContext(modCtx, "Module sync completed")
+				logger.DebugContext(modCtx, "Module sync completed")
 			}
 
 			return nil // Don't fail the entire operation if one module fails
