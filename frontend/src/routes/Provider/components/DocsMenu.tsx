@@ -93,7 +93,7 @@ function DocsTreeViewItem({
           pathname: `docs/${item.type}/${item.name}`,
           search: lang ? `?lang=${lang}` : "",
         }}
-        label={item.name}
+        label={item.label || item.name}
         active={item.active}
       />
     );
